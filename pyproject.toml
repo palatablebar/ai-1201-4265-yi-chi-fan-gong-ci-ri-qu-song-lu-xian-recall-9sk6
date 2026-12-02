@@ -1,0 +1,11 @@
+[project]
+name = "dentroute"
+version = "0.1.0"
+description = "义齿返工次日取送路线召回"
+requires-python = ">=3.11"
+dependencies = []
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
+addopts = "-p no:cacheprovider"

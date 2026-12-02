@@ -1,0 +1,460 @@
+{
+  "seed": {
+    "command": "load-baseline",
+    "expected": 0,
+    "reason": "导入当前在用台账",
+    "operations": {
+      "handoff_terms": [
+        {
+          "ref": "desk-phrase",
+          "form": "白桥",
+          "expansions": [
+            "义齿交接"
+          ],
+          "scope": "desk",
+          "priority": 4,
+          "starts": 19700
+        },
+        {
+          "ref": "regional-phrase",
+          "form": "取送",
+          "expansions": [
+            "handoff"
+          ],
+          "scope": "global",
+          "starts": 19720
+        }
+      ],
+      "courier_routes": [
+        {
+          "ref": "replacement-a",
+          "label": "白桥线午前保管交接",
+          "group": "north",
+          "field": "义齿交接 返修。白桥 返工 取送。",
+          "keywords": [
+            "义齿交接",
+            "返修",
+            "handoff"
+          ],
+          "location_code": "focus-a",
+          "starts": 19700,
+          "ends": 20240,
+          "quality": 0.86,
+          "hub": "clinic-hub",
+          "pickup_starts": 19986,
+          "handoff_by": 20054,
+          "custody": [
+            "chain"
+          ],
+          "route_duration": 20.0,
+          "tray_positions": 3.0,
+          "temperature_band": 21.0,
+          "signed_stops": 2.0,
+          "corridor_walk": 6.0,
+          "vehicle_margin": 8.0,
+          "route_drift": 9.0,
+          "release_clock": 5.0,
+          "pack_time": 6.0,
+          "remaining_handoff": 14.0,
+          "shuttle_wait": 8.0,
+          "tamper_seals": 2.0,
+          "lab_gates": 3.0,
+          "turning_space": 38.0,
+          "chain_grade": 3.0,
+          "freezer_pending": 0,
+          "handoff_agents": 1.0,
+          "return_delay": 12.0,
+          "lockdown_reach": 3.0
+        },
+        {
+          "ref": "replacement-b",
+          "label": "加工所北线次日班",
+          "group": "south",
+          "field": "加工所北线次日班",
+          "keywords": [
+            "auxiliary-routing"
+          ],
+          "location_code": "focus-b",
+          "starts": 19700,
+          "ends": null,
+          "quality": 0.76,
+          "hub": "lab-b",
+          "pickup_starts": 20003,
+          "handoff_by": 20094,
+          "custody": [
+            "chain"
+          ],
+          "route_duration": 16.5,
+          "tray_positions": 4.0,
+          "temperature_band": 19.75,
+          "signed_stops": 2.0,
+          "corridor_walk": 4.75,
+          "vehicle_margin": 9.25,
+          "route_drift": 7.5,
+          "release_clock": 3.75,
+          "pack_time": 7.0,
+          "remaining_handoff": 16.0,
+          "shuttle_wait": 6.0,
+          "tamper_seals": 2.0,
+          "lab_gates": 2.0,
+          "turning_space": 42.0,
+          "chain_grade": 4.0,
+          "freezer_pending": 0,
+          "handoff_agents": 2.0,
+          "return_delay": 9.75,
+          "lockdown_reach": 2.25
+        },
+        {
+          "ref": "replacement-c",
+          "label": "南线换袋周转",
+          "group": "north",
+          "field": "义齿交接 返修。白桥 返工 取送。",
+          "keywords": [
+            "义齿交接",
+            "返修"
+          ],
+          "location_code": "focus-a",
+          "starts": 19700,
+          "ends": null,
+          "quality": 0.59,
+          "hub": "lab-b-branch",
+          "pickup_starts": 19980,
+          "handoff_by": 20023,
+          "custody": [
+            "other"
+          ],
+          "route_duration": 23.5,
+          "tray_positions": 2.0,
+          "temperature_band": 22.25,
+          "signed_stops": 2.0,
+          "corridor_walk": 7.25,
+          "vehicle_margin": 6.75,
+          "route_drift": 10.5,
+          "release_clock": 6.25,
+          "pack_time": 5.0,
+          "remaining_handoff": 12.0,
+          "shuttle_wait": 10.0,
+          "tamper_seals": 2.0,
+          "lab_gates": 4.0,
+          "turning_space": 34.0,
+          "chain_grade": 2.0,
+          "freezer_pending": 0.0,
+          "handoff_agents": 0.0,
+          "return_delay": 14.25,
+          "lockdown_reach": 3.75
+        },
+        {
+          "ref": "replacement-d",
+          "label": "隔周回收线",
+          "group": "south",
+          "field": "返修 handoff。工作登记更新后生效。",
+          "keywords": [
+            "义齿交接",
+            "返修"
+          ],
+          "location_code": "focus-a",
+          "starts": 20080,
+          "ends": null,
+          "quality": 0.82,
+          "hub": "lab-b-retired",
+          "pickup_starts": 20090,
+          "handoff_by": 20120,
+          "custody": [
+            "chain"
+          ],
+          "route_duration": 30.5,
+          "tray_positions": 6.0,
+          "temperature_band": 31.0,
+          "signed_stops": 4.0,
+          "corridor_walk": 9.75,
+          "vehicle_margin": 11.75,
+          "route_drift": 13.5,
+          "release_clock": 8.75,
+          "pack_time": 9.0,
+          "remaining_handoff": 20.0,
+          "shuttle_wait": 14.0,
+          "tamper_seals": 4.0,
+          "lab_gates": 5.0,
+          "turning_space": 50.0,
+          "chain_grade": 4.0,
+          "freezer_pending": 2.0,
+          "handoff_agents": 2.0,
+          "return_delay": 18.75,
+          "lockdown_reach": 5.25
+        }
+      ],
+      "laboratory_corridors": [
+        {
+          "ref": "desk-policy",
+          "starts": 19100,
+          "weight": 0.55,
+          "origin": "clinic-hub",
+          "target": "lab-b",
+          "cost": 12,
+          "cap": 28
+        },
+        {
+          "ref": "branch-via",
+          "starts": 19100,
+          "weight": 0.55,
+          "origin": "lab-b",
+          "target": "lab-b-branch",
+          "cost": 1,
+          "cap": 28
+        },
+        {
+          "ref": "obsolete-turn",
+          "starts": 19100,
+          "weight": 0.55,
+          "origin": "clinic-hub",
+          "target": "lab-b-retired",
+          "cost": 1,
+          "cap": 28,
+          "ends": 20000
+        }
+      ],
+      "pickup_deadlines": [
+        {
+          "ref": "desk-policy",
+          "starts": 19100,
+          "weight": 0.55,
+          "start_field": "pickup_starts",
+          "end_field": "handoff_by",
+          "span": 14,
+          "cutoff": 5
+        }
+      ],
+      "route_custody": [
+        {
+          "ref": "desk-policy",
+          "starts": 19100,
+          "weight": 0.55,
+          "offers": [
+            "chain",
+            "sealed"
+          ],
+          "requires": [
+            "chain"
+          ],
+          "unknown": false
+        }
+      ],
+      "route_embargo": [
+        {
+          "ref": "desk-policy",
+          "starts": 19100,
+          "weight": 0.55,
+          "target": "replacement-a",
+          "mode": "deny",
+          "why": "route_freeze",
+          "ends": 20000
+        }
+      ],
+      "pickup_offer": [
+        {
+          "ref": "desk-delivery",
+          "group_cap": 2,
+          "min_score": 0,
+          "starts": 19880
+        }
+      ]
+    }
+  },
+  "demand": {
+    "query": "白桥 返工 取送",
+    "at": 20000,
+    "actor": "operator",
+    "scope": "desk",
+    "limit": 5,
+    "facts": {
+      "pickup_from": "clinic-hub",
+      "pickup_at": 20005,
+      "handoff_grade": "chain",
+      "max_courier_minutes": 20.0,
+      "minimum_signed_stops": 2.0,
+      "min_prep_minutes": 6.0
+    }
+  },
+  "change": {
+    "command": "revise-operation",
+    "expected": 1,
+    "reason": "加工所临时停收后冻结原路线",
+    "operations": {
+      "handoff_terms": [
+        {
+          "ref": "desk-phrase",
+          "form": "白桥",
+          "expansions": [
+            "返修",
+            "handoff"
+          ],
+          "scope": "desk",
+          "priority": 4,
+          "starts": 19700
+        }
+      ],
+      "courier_routes": [
+        {
+          "ref": "replacement-b",
+          "label": "加工所北线次日班",
+          "group": "south",
+          "field": "加工所北线次日班",
+          "keywords": [
+            "auxiliary-routing"
+          ],
+          "location_code": "focus-b",
+          "starts": 19700,
+          "ends": null,
+          "quality": 0.94,
+          "hub": "lab-b",
+          "pickup_starts": 20003,
+          "handoff_by": 20094,
+          "custody": [
+            "chain"
+          ],
+          "tray_positions": 4.0,
+          "temperature_band": 19.75,
+          "corridor_walk": 4.75,
+          "vehicle_margin": 9.25,
+          "route_drift": 7.5,
+          "pack_time": 7.0,
+          "remaining_handoff": 16.0,
+          "shuttle_wait": 6.0,
+          "tamper_seals": 2.0,
+          "lab_gates": 2.0,
+          "turning_space": 42.0,
+          "chain_grade": 4.0,
+          "freezer_pending": 0,
+          "handoff_agents": 2.0,
+          "return_delay": 9.75,
+          "lockdown_reach": 2.25,
+          "lab_manifest": {
+            "route_shift": "DNT-edition-b",
+            "signed_at": 19998,
+            "observations": {
+              "DNT:route-duration": {
+                "unit": "s",
+                "quantity": 990.0
+              },
+              "DNT:signed-stops": {
+                "unit": "count",
+                "quantity": 2.0
+              },
+              "DNT:release-clock": {
+                "unit": "s",
+                "quantity": 225.0
+              }
+            }
+          }
+        },
+        {
+          "ref": "broken-inbound",
+          "label": "验收夹页",
+          "group": "north",
+          "starts": 20005,
+          "ends": 19995
+        },
+        {
+          "ref": "foreign-measurement",
+          "label": "加工所北线次日班",
+          "group": "south",
+          "field": "加工所北线次日班",
+          "keywords": [
+            "auxiliary-routing"
+          ],
+          "location_code": "focus-b",
+          "starts": 19700,
+          "ends": null,
+          "quality": 0.94,
+          "hub": "lab-b",
+          "pickup_starts": 20003,
+          "handoff_by": 20094,
+          "custody": [
+            "chain"
+          ],
+          "tray_positions": 4.0,
+          "temperature_band": 19.75,
+          "corridor_walk": 4.75,
+          "vehicle_margin": 9.25,
+          "route_drift": 7.5,
+          "pack_time": 7.0,
+          "remaining_handoff": 16.0,
+          "shuttle_wait": 6.0,
+          "tamper_seals": 2.0,
+          "lab_gates": 2.0,
+          "turning_space": 42.0,
+          "chain_grade": 4.0,
+          "freezer_pending": 0,
+          "handoff_agents": 2.0,
+          "return_delay": 9.75,
+          "lockdown_reach": 2.25,
+          "lab_manifest": {
+            "route_shift": "DNT-edition-b",
+            "signed_at": 19998,
+            "observations": {
+              "DNT:route-duration": {
+                "unit": "unknown-scale-DNT",
+                "quantity": 1
+              },
+              "DNT:signed-stops": {
+                "unit": "count",
+                "quantity": 2.0
+              },
+              "DNT:release-clock": {
+                "unit": "s",
+                "quantity": 225.0
+              }
+            }
+          }
+        }
+      ],
+      "pickup_offer": [
+        {
+          "ref": "desk-delivery",
+          "group_cap": 1,
+          "min_score": 0,
+          "starts": 19880
+        }
+      ]
+    },
+    "withdrawals": {
+      "replacement-a": true
+    }
+  },
+  "degraded": {
+    "query": "白桥 返工 取送",
+    "at": 20001,
+    "actor": "operator",
+    "scope": "desk",
+    "limit": 5,
+    "facts": {
+      "pickup_from": "clinic-hub",
+      "pickup_at": 20005,
+      "handoff_grade": "chain",
+      "max_courier_minutes": 20.0,
+      "minimum_signed_stops": 2.0,
+      "min_prep_minutes": 6.0
+    }
+  },
+  "restore": {
+    "command": "restore-prior",
+    "expected": 2,
+    "reason": "恢复上次经核验的发布",
+    "restore": 1
+  },
+  "recheck": {
+    "query": "白桥 返工 取送",
+    "at": 20005,
+    "actor": "operator",
+    "scope": "desk",
+    "limit": 5,
+    "facts": {
+      "pickup_from": "clinic-hub",
+      "pickup_at": 20005,
+      "handoff_grade": "chain",
+      "max_courier_minutes": 20.0,
+      "minimum_signed_stops": 2.0,
+      "min_prep_minutes": 6.0
+    }
+  }
+}

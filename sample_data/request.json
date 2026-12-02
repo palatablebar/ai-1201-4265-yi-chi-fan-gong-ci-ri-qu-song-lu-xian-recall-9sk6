@@ -1,0 +1,15 @@
+{
+  "query": "白桥 返工 取送",
+  "at": 20000,
+  "actor": "operator",
+  "scope": "desk",
+  "limit": 5,
+  "facts": {
+    "pickup_from": "clinic-hub",
+    "pickup_at": 20005,
+    "handoff_grade": "chain",
+    "max_courier_minutes": 20.0,
+    "minimum_signed_stops": 2.0,
+    "min_prep_minutes": 6.0
+  }
+}
