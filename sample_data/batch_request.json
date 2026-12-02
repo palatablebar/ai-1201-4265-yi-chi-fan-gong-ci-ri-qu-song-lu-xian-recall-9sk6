@@ -1,0 +1,15 @@
+{
+  "query": "仁安口腔 急件 次日取送",
+  "at": 50000,
+  "actor": "operator",
+  "scope": "desk",
+  "limit": 5,
+  "facts": {
+    "pickup_from": "clinic-renan-hub",
+    "pickup_at": 50005,
+    "handoff_grade": "chain",
+    "max_courier_minutes": 30.0,
+    "minimum_signed_stops": 2.0,
+    "min_prep_minutes": 5.0
+  }
+}

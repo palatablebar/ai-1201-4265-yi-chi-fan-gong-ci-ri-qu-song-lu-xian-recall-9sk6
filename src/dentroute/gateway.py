@@ -14,11 +14,13 @@ from .schema import ContractError, encode, key
 
 BODY_LIMIT = 512 * 1024
 LOOKUP_ROUTE = '/api/promise-handoff'
+BATCH_ROUTE = '/api/promise-batch'
 EXPOSURE_ROUTE = '/api/outcomes'
 EXPERIMENT = False
 ROUTES = [
     ('GET', '/healthz', 'open'), ('GET', '/routes', 'open'), ('GET', '/api/status', 'publisher'),
     ('POST', '/api/releases', 'publisher'), ('POST', LOOKUP_ROUTE, 'reader'),
+    ('POST', BATCH_ROUTE, 'reader'),
 ]
 if EXPERIMENT:
     ROUTES.append(('POST', EXPOSURE_ROUTE, 'reader'))
@@ -152,7 +154,8 @@ class RequestHandler(BaseHTTPRequestHandler):
         if permit == 'publisher':
             return 200, store.publish(request)
         Gateway.enforce_time(gate, request)
-        business = {LOOKUP_ROUTE:store.lookup, EXPOSURE_ROUTE:store.feedback}
+        business = {LOOKUP_ROUTE: store.lookup, BATCH_ROUTE: store.lookup,
+                    EXPOSURE_ROUTE: store.feedback}
         return 200, business[route_key](request, gate.actor)
 
     def process(self, mutation):

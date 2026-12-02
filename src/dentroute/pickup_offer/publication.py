@@ -4,6 +4,12 @@ from .contracts import outlet
 
 def select_representatives(frame, versions):
     control = outlet(frame,versions)
+    # 次日批次承诺：查询命中急件词时，预留名额归命中的专线，专线被时限/资格
+    # 淘汰后由下一条合格普通线补位；普通查询沿用既有秩融合与组配额选择。
+    from ..batch_commitment import service as batch_service
+    if batch_service.is_urgent(frame):
+        batch_service.select_urgent(frame, control)
+        return None
     is_mandatory = control.fields.get('mandatory_group')
     priority = []
     for alternative in tuple(frame.relay_offers.values()):

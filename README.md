@@ -16,6 +16,16 @@ PYTHONPATH=src python3 -m dentroute status
 
 `demo` 在临时库跑完初始发布、增量、降级、回滚和复查。`seed`、`publish`、`promise-handoff` 与 `status` 则共享 `--db` 所指的 SQLite 台账，进程重启可继续使用。首次样本发布的预期版本为 0；同一个导入命令可以重复执行。
 
+急件批次承诺另有可重放样本 `sample_data/batch_commitment.json`（种子台账）与 `sample_data/batch_request.json`（查询）：
+
+```sh
+PYTHONPATH=src python3 -m dentroute --db state/batch.sqlite3 seed --sample sample_data/batch_commitment.json
+PYTHONPATH=src python3 -m dentroute --db state/batch.sqlite3 promise-handoff sample_data/batch_request.json
+# 等价入口：promise-batch sample_data/batch_request.json
+```
+
+该样本复现“诊所别名展开配额截断 → 普通备线召回反超 → 急件专线预留 → 冻结/资格/时限淘汰后普通线补位 → 诊所去重计数与最早截止签发”的完整链路；应答顶层 `batch`（与 `context.batch_commitment` 同内容）是次日批次承诺清单。规则索引见 [规则和回归索引](docs/DEPTH.md) 的 BATCH-1～BATCH-4。
+
 ## 本机 API
 
 ```sh

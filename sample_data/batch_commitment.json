@@ -1,0 +1,299 @@
+{
+  "seed": {
+    "command": "batch-seed",
+    "expected": 0,
+    "reason": "急件批次场景",
+    "operations": {
+      "handoff_terms": [
+        {
+          "ref": "renan-alias",
+          "form": "仁安口腔",
+          "expansions": [
+            "仁安别名01",
+            "仁安别名02",
+            "仁安别名03",
+            "仁安别名04",
+            "仁安别名05",
+            "仁安别名06",
+            "仁安别名07",
+            "仁安别名08",
+            "仁安别名09",
+            "仁安别名10",
+            "仁安别名11",
+            "仁安别名12",
+            "仁安别名13",
+            "仁安别名14",
+            "仁安别名15",
+            "仁安别名16",
+            "仁安别名17",
+            "仁安别名18",
+            "仁安别名19"
+          ],
+          "scope": "desk",
+          "priority": 9,
+          "starts": 49000
+        }
+      ],
+      "courier_routes": [
+        {
+          "ref": "urgent-line",
+          "label": "急件专线",
+          "group": "express",
+          "field": "急件专线 义齿交接 返修 ",
+          "keywords": [
+            "急件",
+            "专线"
+          ],
+          "location_code": "clinic-main",
+          "starts": 49000,
+          "ends": null,
+          "quality": 0.92,
+          "hub": "hub-express",
+          "pickup_starts": 49900,
+          "handoff_by": 50120,
+          "custody": [
+            "chain"
+          ],
+          "route_duration": 15.0,
+          "tray_positions": 3.0,
+          "temperature_band": 21.0,
+          "signed_stops": 2.0,
+          "corridor_walk": 6.0,
+          "vehicle_margin": 8.0,
+          "route_drift": 9.0,
+          "release_clock": 5.0,
+          "pack_time": 6.0,
+          "remaining_handoff": 14.0,
+          "shuttle_wait": 8.0,
+          "tamper_seals": 2.0,
+          "lab_gates": 3.0,
+          "turning_space": 38.0,
+          "chain_grade": 3.0,
+          "freezer_pending": 0,
+          "handoff_agents": 1.0,
+          "return_delay": 12.0,
+          "lockdown_reach": 3.0,
+          "signed_clinics": [
+            "clinic-main",
+            "clinic-west"
+          ]
+        },
+        {
+          "ref": "backup-a",
+          "label": "普通备线甲",
+          "group": "backup",
+          "field": "普通备线甲 义齿交接 返修 仁安口腔 返工",
+          "keywords": [
+            "仁安别名01",
+            "仁安别名02",
+            "仁安别名03",
+            "取送"
+          ],
+          "location_code": "clinic-main",
+          "starts": 49000,
+          "ends": null,
+          "quality": 0.95,
+          "hub": "hub-n1",
+          "pickup_starts": 49900,
+          "handoff_by": 50100,
+          "custody": [
+            "chain"
+          ],
+          "route_duration": 17.0,
+          "tray_positions": 3.0,
+          "temperature_band": 21.0,
+          "signed_stops": 2.0,
+          "corridor_walk": 6.0,
+          "vehicle_margin": 8.0,
+          "route_drift": 9.0,
+          "release_clock": 5.0,
+          "pack_time": 8.0,
+          "remaining_handoff": 14.0,
+          "shuttle_wait": 8.0,
+          "tamper_seals": 2.0,
+          "lab_gates": 3.0,
+          "turning_space": 38.0,
+          "chain_grade": 3.0,
+          "freezer_pending": 0,
+          "handoff_agents": 1.0,
+          "return_delay": 12.0,
+          "lockdown_reach": 3.0,
+          "signed_clinics": [
+            "clinic-main"
+          ]
+        },
+        {
+          "ref": "backup-b",
+          "label": "普通备线乙",
+          "group": "backup",
+          "field": "普通备线乙 义齿交接 返修 ",
+          "keywords": [
+            "仁安别名04",
+            "取送"
+          ],
+          "location_code": "clinic-east",
+          "starts": 49000,
+          "ends": null,
+          "quality": 0.7,
+          "hub": "hub-n2",
+          "pickup_starts": 49900,
+          "handoff_by": 50070,
+          "custody": [
+            "chain"
+          ],
+          "route_duration": 20.0,
+          "tray_positions": 3.0,
+          "temperature_band": 21.0,
+          "signed_stops": 2.0,
+          "corridor_walk": 6.0,
+          "vehicle_margin": 8.0,
+          "route_drift": 9.0,
+          "release_clock": 5.0,
+          "pack_time": 7.0,
+          "remaining_handoff": 14.0,
+          "shuttle_wait": 8.0,
+          "tamper_seals": 2.0,
+          "lab_gates": 3.0,
+          "turning_space": 38.0,
+          "chain_grade": 3.0,
+          "freezer_pending": 0,
+          "handoff_agents": 1.0,
+          "return_delay": 12.0,
+          "lockdown_reach": 3.0,
+          "signed_clinics": [
+            "clinic-east",
+            "clinic-west"
+          ]
+        },
+        {
+          "ref": "backup-c",
+          "label": "普通备线丙",
+          "group": "backup",
+          "field": "普通备线丙 义齿交接 返修 ",
+          "keywords": [
+            "仁安别名05"
+          ],
+          "location_code": "clinic-south",
+          "starts": 49000,
+          "ends": null,
+          "quality": 0.6,
+          "hub": "hub-n3",
+          "pickup_starts": 49900,
+          "handoff_by": 50130,
+          "custody": [
+            "chain"
+          ],
+          "route_duration": 24.0,
+          "tray_positions": 3.0,
+          "temperature_band": 21.0,
+          "signed_stops": 2.0,
+          "corridor_walk": 6.0,
+          "vehicle_margin": 8.0,
+          "route_drift": 9.0,
+          "release_clock": 5.0,
+          "pack_time": 6.0,
+          "remaining_handoff": 14.0,
+          "shuttle_wait": 8.0,
+          "tamper_seals": 2.0,
+          "lab_gates": 3.0,
+          "turning_space": 38.0,
+          "chain_grade": 3.0,
+          "freezer_pending": 0,
+          "handoff_agents": 1.0,
+          "return_delay": 12.0,
+          "lockdown_reach": 3.0,
+          "signed_clinics": [
+            "clinic-south"
+          ]
+        }
+      ],
+      "laboratory_corridors": [
+        {
+          "ref": "corr-express",
+          "starts": 49000,
+          "weight": 0.55,
+          "origin": "clinic-renan-hub",
+          "target": "hub-express",
+          "cost": 8,
+          "cap": 60
+        },
+        {
+          "ref": "corr-n1",
+          "starts": 49000,
+          "weight": 0.55,
+          "origin": "clinic-renan-hub",
+          "target": "hub-n1",
+          "cost": 5,
+          "cap": 60
+        },
+        {
+          "ref": "corr-n2",
+          "starts": 49000,
+          "weight": 0.55,
+          "origin": "clinic-renan-hub",
+          "target": "hub-n2",
+          "cost": 12,
+          "cap": 60
+        },
+        {
+          "ref": "corr-n3",
+          "starts": 49000,
+          "weight": 0.55,
+          "origin": "clinic-renan-hub",
+          "target": "hub-n3",
+          "cost": 20,
+          "cap": 60
+        }
+      ],
+      "pickup_deadlines": [
+        {
+          "ref": "deadline-policy",
+          "starts": 49000,
+          "weight": 0.55,
+          "start_field": "pickup_starts",
+          "end_field": "handoff_by",
+          "span": 30,
+          "cutoff": 5
+        }
+      ],
+      "route_custody": [
+        {
+          "ref": "custody-policy",
+          "starts": 49000,
+          "weight": 0.55,
+          "offers": [
+            "chain",
+            "sealed"
+          ],
+          "requires": [
+            "chain"
+          ],
+          "unknown": false
+        }
+      ],
+      "pickup_offer": [
+        {
+          "ref": "delivery-config",
+          "group_cap": 20,
+          "min_score": 0,
+          "starts": 49000
+        }
+      ]
+    }
+  },
+  "demand": {
+    "query": "仁安口腔 急件 次日取送",
+    "at": 50000,
+    "actor": "operator",
+    "scope": "desk",
+    "limit": 5,
+    "facts": {
+      "pickup_from": "clinic-renan-hub",
+      "pickup_at": 50005,
+      "handoff_grade": "chain",
+      "max_courier_minutes": 30.0,
+      "minimum_signed_stops": 2.0,
+      "min_prep_minutes": 5.0
+    }
+  }
+}

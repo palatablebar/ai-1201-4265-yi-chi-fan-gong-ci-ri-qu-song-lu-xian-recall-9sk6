@@ -1,8 +1,17 @@
 from collections import defaultdict
 from dataclasses import dataclass
 from math import log1p
+import re
 
 from ..schema import ContractError, amount, extract_measurements, instant, integer, key, number, phrase, strings, temporal, terms, text
+
+
+CLINIC_IDENTITY_PATTERN = re.compile(r'clinic', re.IGNORECASE)
+
+
+def _is_clinic_identity_field(name):
+    # 签收点的诊所身份字段（signed_clinics / clinic_codes / stop_clinic_names …）。
+    return isinstance(name, str) and bool(CLINIC_IDENTITY_PATTERN.search(name))
 
 
 @dataclass(frozen=True, slots=True)
@@ -20,15 +29,20 @@ class CourierShift:
     @classmethod
     def parse(cls, row):
         row = append_supplier_record(row)
-        unexpected = row.keys() - {'ref', 'label', 'group', 'field', 'keywords', 'starts', 'ends', 'quality'} - ROW_FIELDS.keys()
-        if unexpected:
-            raise ContractError('unknown_listing_field', min(unexpected))
+        known = {'ref', 'label', 'group', 'field', 'keywords', 'starts', 'ends', 'quality'} | ROW_FIELDS.keys()
+        unexpected = row.keys() - known
+        clinic_extra = {key: row[key] for key in unexpected if _is_clinic_identity_field(key)}
+        if unexpected - clinic_extra.keys():
+            raise ContractError('unknown_listing_field', min(unexpected - clinic_extra.keys()))
         starts, ends = temporal(row)
         label = text(row.get('label'), 'label', 160)
         field = text(row.get('field', label), 'field', 700)
         keywords = strings(row.get('keywords', []), 'keywords', lambda v, n: phrase(text(v, n)))
         custody_details = {name: check(row[name], name) for name, check in ROW_FIELDS.items() if name in row}
         custody_details.update(extract_measurements(row))
+        for name, value in clinic_extra.items():
+            # 签收诊所身份按标签列表归一；非列表的诊所属性原样保留为诊断数据。
+            custody_details[name] = string_tags(value, name) if isinstance(value, (list, tuple)) else value
         missing = REQUIRED - custody_details.keys()
         if missing:
             raise ContractError('missing_listing_field', min(missing))
@@ -55,6 +69,18 @@ def string_tags(value, name):
 ROW_FIELDS = {
     'source_trace': lambda value, name: validate_supplier_trace(value, name),
     'search_hint': string_tags,
+    'signed_clinics': string_tags,
+    'sign_clinics': string_tags,
+    'signed_clinic_codes': string_tags,
+    'clinic_codes': string_tags,
+    'clinic_refs': string_tags,
+    'clinic_ids': string_tags,
+    'clinic_names': string_tags,
+    'stop_clinics': string_tags,
+    'clinic_stops': string_tags,
+    'signoff_clinics': string_tags,
+    'pickup_clinics': string_tags,
+    'clinics': string_tags,
     'location_code': key,
     'display_note': key,
     'queue_depth': lambda value, name: integer(value, name, 0, 86_400),

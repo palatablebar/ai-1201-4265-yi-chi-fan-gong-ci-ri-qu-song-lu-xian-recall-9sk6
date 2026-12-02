@@ -3,6 +3,11 @@ import re
 
 from ..schema import ContractError, active, number, phrase, terms, validate_request_filters
 
+
+# 前段诊所别名沿规则展开的配额：达到上限即截断后续展开，避免别名表淹没查询主词。
+EXPANSION_QUOTA = 18
+
+
 def resolve_glossary(rows, scope, at):
     applicable = [row for row in rows if active(row, at) and row.scope in ('global', scope)]
     applicable.sort(key=lambda row: (-(row.scope == scope), -row.priority, -row.starts, row.ref))
@@ -12,7 +17,7 @@ def resolve_glossary(rows, scope, at):
     return references
 
 
-def resolve_terms(query, glossary, matches, expansion_limit=18):
+def resolve_terms(query, glossary, matches, expansion_limit=EXPANSION_QUOTA):
     # Keep phrases close to the start of the dispatch or edition request ahead of incidental text.
     initial = [term for term in glossary if matches(query,term)]
     initial.sort(key=lambda term:(query.index(term),-glossary[term].priority,-len(term),term))
@@ -76,6 +81,9 @@ def matcher(query, form):
 def annotate(frame, cleaned, expansions):
     if triggered := frame.pickup_trace.get('glossary_rules'):
         frame.pickup_trace['expansion_count'] = len(expansions)
+        frame.pickup_trace['expansion_quota'] = EXPANSION_QUOTA
+        # 展开数达到配额上限即说明配额截断可能发生（配额一满就截断后续展开）。
+        frame.pickup_trace['expansion_truncated'] = len(expansions) >= EXPANSION_QUOTA
 
 
 UNIT_TOKENS = {'件': ('件','units'), 'count': ('count','pcs'), 'h': ('h','小时'), 'mm': ('mm','毫米'),

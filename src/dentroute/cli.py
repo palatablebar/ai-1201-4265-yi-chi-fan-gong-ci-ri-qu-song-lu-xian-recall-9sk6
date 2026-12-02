@@ -54,7 +54,7 @@ def create_parser():
     for name in ('demo','seed'):
         command = verbs.add_parser(name, help='载入业务样本' if name == 'seed' else '重放业务样本')
         command.add_argument('--sample', default=SAMPLES)
-    tasks = {'publish':'publish', LOOKUP:'lookup'}
+    tasks = {'publish':'publish', LOOKUP:'lookup', 'promise-batch':'lookup'}
     if EXPERIMENT:
         tasks['feedback'] = 'feedback'
     for action, function in tasks.items():

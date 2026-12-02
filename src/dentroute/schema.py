@@ -158,12 +158,20 @@ class RouteReview:
     withdrawn: set[str] = field(default_factory=set)
     pickup_trace: dict = field(default_factory=dict)
     approved_handoffs: list[dict] = field(default_factory=list)
+    # Per-reference elimination trail so the batch planner can explain why a
+    # reserved dedicated line lost its slot after the generic gates ran.
+    excluded_refs: dict[str, str] = field(default_factory=dict)
+    dropped_offers: dict[str, CourierOffer] = field(default_factory=dict)
+    batch_manifest: dict | None = None
 
     def __post_init__(self):
         self.clinic_terms = self.clinic_terms or terms(self.demand.query)
 
     def reject(self, reference, reason):
-        if self.relay_offers.pop(reference, None) is not None:
+        entry = self.relay_offers.pop(reference, None)
+        if entry is not None:
+            self.dropped_offers[reference] = entry
+            self.excluded_refs[reference] = reason
             self.routing_exclusions[reason] += 1
 
     def ordered(self):

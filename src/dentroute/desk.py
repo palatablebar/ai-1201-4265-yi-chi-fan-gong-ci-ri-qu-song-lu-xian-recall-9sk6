@@ -8,9 +8,16 @@ from .pickup_deadlines import service as pickup_deadlines
 from .route_custody import service as route_custody
 from .route_embargo import service as route_embargo
 from .pickup_offer import service as pickup_offer
+from .batch_commitment import service as batch_commitment
 
 ORDER = (handoff_terms, courier_routes, laboratory_corridors, pickup_deadlines, route_custody, route_embargo, pickup_offer)
 OPERATORS = {module.STAGE: module for module in ORDER}
+# 批次承诺配置可随发布写入台账（同一补丁协议），但承诺清单在 M7 选择内生成，
+# 不进入 ORDER 的模块版本摘要，保持既有七模块应答契约不变。
+BATCH_STAGES = (batch_commitment.STAGE, 'batch_promise', 'promise_batch', 'batch_manifest')
+OPERATORS[batch_commitment.STAGE] = batch_commitment
+for alias_stage in BATCH_STAGES[1:]:
+    OPERATORS[alias_stage] = batch_commitment
 LEXICON, INVENTORY, *RULES, DELIVERY = ORDER
 PROTECTED = ('route_embargo',)
 
@@ -116,6 +123,11 @@ class CourierDesk:
             source = self.journal.read_profiles(db, revision)
             frame = RouteReview(demand, preceding_handoff=self.journal.remembered(db, demand),
                           withdrawn=self.journal.withdrawal_refs(db))
+            frame.internal['batch_config_rows'] = [
+                row
+                for stage_name in BATCH_STAGES
+                for row in source.get(stage_name, (0, '', []))[2]
+            ]
 
             for module in ORDER:
                 profile, digest, rows = source.get(module.STAGE, (0, '', []))
@@ -124,12 +136,14 @@ class CourierDesk:
                     laboratory_corridors.prepare(frame, source.get(laboratory_corridors.STAGE, (0, '', []))[2])
                     frame.indexed = self.journal.find_refs(db, module.STAGE, profile, frame.clinic_terms)
                 module.evaluate(frame, rows)
+            batch_commitment.attach_manifest(frame)
             exposure = self.journal.record_lookup(db, demand, revision, frame.pickup_trace.get('remember'),
                                                   len(frame.approved_handoffs), frame.pickup_trace.pop('allocation', None))
         for private_field in ('remember',):
             frame.pickup_trace.pop(private_field, None)
         return {'revision': revision, 'request': exposure, 'profiles': frame.corridor_releases, 'result': frame.approved_handoffs,
-                'context': frame.pickup_trace, 'reasons': dict(sorted(frame.routing_exclusions.items()))}
+                'context': frame.pickup_trace, 'reasons': dict(sorted(frame.routing_exclusions.items())),
+                'batch': frame.batch_manifest, 'batch_commitment': frame.batch_manifest}
 
     def feedback(self, raw, actor=None):
         raise ContractError('unsupported_feedback', 'this workflow does not allocate exposures')
